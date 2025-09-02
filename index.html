@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Engineering CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --background: #f9f9f9;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--accent);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .circuit-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .circuit-node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .circuit-line {
+            position: absolute;
+            background: white;
+            transform-origin: 0 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            animation: fadeIn 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            margin: -50px 20px 0;
+            position: relative;
+            padding: 30px;
+            z-index: 10;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            color: var(--secondary);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 15px 0 10px;
+        }
+        
+        .education-item, .project-item, .volunteering-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background: var(--light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .education-item:hover, .project-item:hover, .volunteering-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .skill-category {
+            background: linear-gradient(135deg, #f6f9fc 0%, #eef2f7 100%);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+        
+        .skill-category h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .languages {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .language-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+        
+        .reference {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                margin: -30px 10px 0;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+        
+        /* Animation for the circuit background */
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="circuit-animation" id="circuitAnimation"></div>
+        <div class="header-content">
+            <h1>ELECTRICAL ENGINEERING</h1>
+            <p class="tagline">Innovative Solutions through Technology</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>International Residential College, UniMAP</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+601161714699</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>s231090057-1@studentmail.unimap.edu.my</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <section class="section" id="summary">
+                <h2><i class="fas fa-user"></i> PROFESSIONAL SUMMARY</h2>
+                <p>I am a motivated and detail-oriented Electrical Engineering student in the second year of study, with expertise in programming, system design, and simulation. Proficient in Python and MATLAB for software development and modeling. Skilled in AutoCAD for 2D/3D drafting and circuit visualization. Experienced in Arduino applications and proficient in circuit simulation tools such as PSpice and LTspice. Competent in using Microsoft Word, Excel, PowerPoint, and Canva for documentation, data analysis, and presentation tasks. Strong ability to learn quickly, manage projects effectively, and contribute to both independent and collaborative environments. I am currently seeking an industrial training program to apply academic knowledge, gain practical experience, and enhance technical and professional skills in the field of electrical engineering.</p>
+            </section>
+
+            <section class="section" id="education">
+                <h2><i class="fas fa-graduation-cap"></i> EDUCATION</h2>
+                <div class="education-item">
+                    <h3>University Malaysia Perlis (UniMAP)</h3>
+                    <p class="date">2023 - Current</p>
+                    <p><strong>Bachelor of Electrical Engineering with Honors</strong></p>
+                    <p><strong>Latest CGPA: 3.97</strong></p>
+                </div>
+            </section>
+
+            <section class="section" id="skills">
+                <h2><i class="fas fa-tools"></i> EXPERTISES AND SKILLS</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4><i class="fas fa-code"></i> Programming & Simulation</h4>
+                        <p>Python, MATLAB, PSpice, LTspice</p>
+                    </div>
+                    <div class="skill-category">
+                        <h4><i class="fas fa-microchip"></i> Microcontroller Applications</h4>
+                        <p>Arduino (automation, control, circuit interfacing)</p>
+                    </div>
+                    <div class="skill-category">
+                        <h4><i class="fas fa-drafting-compass"></i> CAD Design</h4>
+                        <p>AutoCAD (2D drafting, site plans, circuit visualization)</p>
+                    </div>
+                    <div class="skill-category">
+                        <h4><i class="fas fa-file-alt"></i> Productivity & Documentation</h4>
+                        <p>Microsoft Word, Excel, PowerPoint, Canva</p>
+                    </div>
+                    <div class="skill-category">
+                        <h4><i class="fas fa-cogs"></i> Technical Skills</h4>
+                        <p>Circuit analysis, system design, troubleshooting, data analysis</p>
+                    </div>
+                    <div class="skill-category">
+                        <h4><i class="fas fa-chart-line"></i> Professional Skills</h4>
+                        <p>Project coordination, report writing, presentations, teamwork</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="academics">
+                <h2><i class="fas fa-certificate"></i> ACQUIRED ACADEMICS</h2>
+                <div class="education-item">
+                    <h3>Microsoft 365 Fundamentals</h3>
+                    <ul>
+                        <li>Gained hands-on experience with Microsoft Word, Excel, and PowerPoint for documentation, data analysis, and presentations.</li>
+                        <li>Developed skills to improve productivity through collaboration tools and intelligent features of Microsoft 365.</li>
+                        <li>Prepared to pursue Microsoft certification exams MO-100 (Word), MO-200 (Excel), and MO-300 (PowerPoint).</li>
+                    </ul>
+                </div>
+                <div class="education-item">
+                    <h3>Introduction to Programming with MATLAB</h3>
+                    <ul>
+                        <li>Gained knowledge of fundamental programming concepts including variables, control structures, and functions.</li>
+                        <li>Acquired hands-on experience with data types, matrix operations, and computational problem-solving in MATLAB.</li>
+                        <li>Learned to perform file input/output and apply MATLAB tools for engineering and scientific applications.</li>
+                    </ul>
+                </div>
+                <div class="education-item">
+                    <h3>AI-assisted MATLAB Programming with ChatGPT</h3>
+                    <ul>
+                        <li>Gained hands-on experience in using ChatGPT to generate MATLAB code, analyze data, and solve engineering problems.</li>
+                        <li>Developed skills in debugging, optimizing, and applying AI-assisted coding strategies for efficient programming.</li>
+                        <li>Learned best practices for integrating AI tools into MATLAB workflows to enhance productivity and problem-solving.</li>
+                    </ul>
+                </div>
+                <div class="education-item">
+                    <h3>Google AI Essentials</h3>
+                    <ul>
+                        <li>Gained skills in using generative AI for idea development, content creation, and productivity enhancement.</li>
+                        <li>Learned prompt engineering techniques and responsible AI practices to ensure effective and ethical use.</li>
+                    </ul>
+                </div>
+                <div class="education-item">
+                    <h3>Programming for Everybody (Getting Started with Python)</h3>
+                    <ul>
+                        <li>Gained foundational knowledge of programming concepts using Python 3.</li>
+                        <li>Learned how to construct programs through simple instructions and logical structures.</li>
+                        <li>Built the essential skills needed to pursue more advanced programming courses.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="projects">
+                <h2><i class="fas fa-project-diagram"></i> EXECUTED PROJECTS</h2>
+                <div class="project-item">
+                    <h3>Active Filter Design and Simulation</h3>
+                    <ul>
+                        <li>Designed and analyzed active filters (Low-Pass, High-Pass, and Band-Pass) using the Sallen-Key topology with LM741 operational amplifiers.</li>
+                        <li>Performed theoretical calculations of cutoff frequencies, quality factor, and gain for Butterworth filter response.</li>
+                        <li>Constructed and simulated filter circuits in LTSpice with resistor and capacitor values (R=5kΩ, C=0.01µF).</li>
+                        <li>Validated simulation results through Bode plots, frequency response, and roll-off rate analysis.</li>
+                        <li>Achieved successful implementation with simulated results closely matching calculated values.</li>
+                    </ul>
+                </div>
+                <div class="project-item">
+                    <h3>Digital Stopwatch Circuit</h3>
+                    <ul>
+                        <li>Developed a digital stopwatch using LM555 timer and MM74C926 4-digit counter IC.</li>
+                        <li>Designed schematic and PCB layout in Circuit Maker with rotary, start/stop, and reset switch control.</li>
+                        <li>Built a compact, user-friendly setup using 7-segment displays on a general-purpose PCB.</li>
+                    </ul>
+                </div>
+                <div class="project-item">
+                    <h3>Smart Student Attendance Record System</h3>
+                    <ul>
+                        <li>Developed a menu-driven Python program to digitalize and manage student attendance records.</li>
+                        <li>Designed functions to add, save, and display student details with attendance status for multiple dates.</li>
+                        <li>Implemented advanced features including daily attendance entry, record updating, and complete record deletion.</li>
+                        <li>Created a summary module to calculate total classes, total students, attendance percentage.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="volunteering">
+                <h2><i class="fas fa-hands-helping"></i> VOLUNTEERING</h2>
+                <div class="volunteering-item">
+                    <h3>Event Volunteer - 19th Convocation Ceremony at UniMAP</h3>
+                    <ul>
+                        <li>Helped organize the 19th Convocation Ceremony at UniMAP.</li>
+                        <li>Guided guests and graduates during the event.</li>
+                        <li>Worked with the team to ensure everything went smoothly.</li>
+                    </ul>
+                </div>
+                <div class="volunteering-item">
+                    <h3>Program Semarak Siswa - Tasik Timah Tasoh</h3>
+                    <ul>
+                        <li>Helped clean the area (Gotong-Royong).</li>
+                        <li>Changed motorcycle engine oil for local residents.</li>
+                        <li>Installed solar panels to support renewable energy.</li>
+                        <li>Connected with students from different countries and cultures.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="languages">
+                <h2><i class="fas fa-language"></i> LANGUAGES</h2>
+                <div class="languages">
+                    <div class="language-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Arabic (Native)</span>
+                    </div>
+                    <div class="language-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>English (Limited working proficiency)</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="reference">
+                <h2><i class="fas fa-user-tie"></i> REFERENCE</h2>
+                <div class="reference">
+                    <h3>PM Dr. Hana Abdull Halim</h3>
+                    <p>University Lecturer of FKTE, UniMAP</p>
+                    <p><strong>Phone:</strong> +60 13-830 5791</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Electrical Engineering CV | Designed with HTML, CSS, and JavaScript</p>
+    </footer>
+
+    <script>
+        // Create circuit animation
+        function createCircuitAnimation() {
+            const container = document.getElementById('circuitAnimation');
+            const nodes = [];
+            const lines = [];
+            
+            // Create nodes
+            for (let i = 0; i < 20; i++) {
+                const node = document.createElement('div');
+                node.className = 'circuit-node pulse';
+                node.style.left = `${Math.random() * 100}%`;
+                node.style.top = `${Math.random() * 100}%`;
+                node.style.animationDelay = `${Math.random() * 2}s`;
+                container.appendChild(node);
+                nodes.push(node);
+            }
+            
+            // Create lines between some nodes
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    if (Math.random() > 0.7) {
+                        const line = document.createElement('div');
+                        line.className = 'circuit-line';
+                        
+                        const x1 = parseFloat(nodes[i].style.left) * container.offsetWidth / 100;
+                        const y1 = parseFloat(nodes[i].style.top) * container.offsetHeight / 100;
+                        const x2 = parseFloat(nodes[j].style.left) * container.offsetWidth / 100;
+                        const y2 = parseFloat(nodes[j].style.top) * container.offsetHeight / 100;
+                        
+                        const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                        
+                        line.style.width = `${length}px`;
+                        line.style.height = '1px';
+                        line.style.left = `${x1}px`;
+                        line.style.top = `${y1}px`;
+                        line.style.transform = `rotate(${angle}deg)`;
+                        line.style.opacity = '0.3';
+                        
+                        container.appendChild(line);
+                        lines.push(line);
+                    }
+                }
+            }
+        }
+        
+        // Animate sections on scroll
+        function animateSections() {
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight * 0.85) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createCircuitAnimation();
+            animateSections();
+            
+            window.addEventListener('scroll', animateSections);
+        });
+    </script>
+</body>
+</html>
